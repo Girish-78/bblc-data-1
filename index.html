@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particle Density vs Beamline Energy Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        p.subtitle {
+            color: #7f8c8d;
+            margin: 0;
+            font-size: 16px;
+        }
+        #plot-container {
+            width: 100%;
+            height: 600px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #95a5a6;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Particle Density vs. Beamline Energy Analysis</h1>
+        <p class="subtitle">Interactive data visualization across macro and deep water bodies</p>
+    </header>
+
+    <div id="plot-container"></div>
+
+    <div class="footer">
+        💡 Pro-Tip: Hover or touch any point to reveal specific primary pollutants. Click on the legend item to isolate/hide individual locations.
+    </div>
+</div>
+
+<script>
+    // Parsed and clean dataset from your attached CSV
+    const data = [
+        {
+            x: [5.0, 11.0, 14.5, 21.5, 26.5],
+            y: [11, 12, 14, 18, 19],
+            text: ["Polyethylene", "Polyethylene", "Polyethylene", "Polyethylene Terephthalate", "Polypropylene"],
+            customdata: ["573nm", "572nm", "649nm", "423nm", "480nm"],
+            mode: 'lines+markers',
+            name: 'Pacific Garbage Patch',
+            type: 'scatter',
+            marker: {
+                size: 10,
+                color: '#e74c3c',
+                line: { width: 1.5, color: '#ffffff' }
+            },
+            line: { color: '#e74c3c', width: 2.5 },
+            hovertemplate:
+                '<b>Location:</b> Pacific Garbage Patch<br>' +
+                '<b>Beam Energy:</b> %{x} Kev<br>' +
+                '<b>Particle Density:</b> %{y}<br>' +
+                '<b>Primary Pollutant:</b> %{text}<br>' +
+                '<b>Avg Nano Size:</b> %{customdata}<extra></extra>'
+        },
+        {
+            x: [8.5, 13.5, 18.5, 24.0, 29.0],
+            y: [16, 20, 10, 16, 13],
+            text: ["Polyethylene Terephthalate", "Polyethylene Terephthalate", "Polypropylene", "Polystyrene", "Polyethylene Terephthalate"],
+            customdata: ["586", "518", "431", "587", "433"],
+            mode: 'lines+markers',
+            name: 'Mariana Trench Surface',
+            type: 'scatter',
+            marker: {
+                size: 10,
+                color: '#2980b9',
+                line: { width: 1.5, color: '#ffffff' }
+            },
+            line: { color: '#2980b9', width: 2.5 },
+            hovertemplate:
+                '<b>Location:</b> Mariana Trench Surface<br>' +
+                '<b>Beam Energy:</b> %{x} Kev<br>' +
+                '<b>Particle Density:</b> %{y}<br>' +
+                '<b>Primary Pollutant:</b> %{text}<br>' +
+                '<b>Avg Nano Size:</b> %{customdata}<extra></extra>'
+        },
+        {
+            x: [6.5, 13.0, 19.5, 25.5, 30.0],
+            y: [18, 17, 13, 18, 11],
+            text: ["Polyethylene Terephthalate", "Polystyrene", "Polypropylene", "Polyethylene", "Polypropylene"],
+            customdata: ["473", "476", "465", "586", "537"],
+            mode: 'lines+markers',
+            name: 'Mediterranean Sea',
+            type: 'scatter',
+            marker: {
+                size: 10,
+                color: '#27ae60',
+                line: { width: 1.5, color: '#ffffff' }
+            },
+            line: { color: '#27ae60', width: 2.5 },
+            hovertemplate:
+                '<b>Location:</b> Mediterranean Sea<br>' +
+                '<b>Beam Energy:</b> %{x} Kev<br>' +
+                '<b>Particle Density:</b> %{y}<br>' +
+                '<b>Primary Pollutant:</b> %{text}<br>' +
+                '<b>Avg Nano Size:</b> %{customdata}<extra></extra>'
+        },
+        {
+            x: [7.0, 12.5, 19.0, 24.0, 29.5],
+            y: [14, 13, 13, 13, 10],
+            text: ["Polypropylene", "Polyethylene", "Polypropylene", "Polypropylene", "Polypropylene"],
+            customdata: ["540", "333", "440", "474", "348"],
+            mode: 'lines+markers',
+            name: 'Arctic Ice core',
+            type: 'scatter',
+            marker: {
+                size: 10,
+                color: '#8e44ad',
+                line: { width: 1.5, color: '#ffffff' }
+            },
+            line: { color: '#8e44ad', width: 2.5 },
+            hovertemplate:
+                '<b>Location:</b> Arctic Ice core<br>' +
+                '<b>Beam Energy:</b> %{x} Kev<br>' +
+                '<b>Particle Density:</b> %{y}<br>' +
+                '<b>Primary Pollutant:</b> %{text}<br>' +
+                '<b>Avg Nano Size:</b> %{customdata}<extra></extra>'
+        },
+        {
+            x: [5.0, 9.5, 14.5, 24.5, 27.0],
+            y: [17, 17, 17, 8, 17],
+            text: ["Polyethylene Terephthalate", "Polystyrene", "Polystyrene", "Polystyrene", "Polystyrene"],
+            customdata: ["497", "498", "474", "645", "522"],
+            mode: 'lines+markers',
+            name: 'Coastal India',
+            type: 'scatter',
+            marker: {
+                size: 10,
+                color: '#f39c12',
+                line: { width: 1.5, color: '#ffffff' }
+            },
+            line: { color: '#f39c12', width: 2.5 },
+            hovertemplate:
+                '<b>Location:</b> Coastal India<br>' +
+                '<b>Beam Energy:</b> %{x} Kev<br>' +
+                '<b>Particle Density:</b> %{y}<br>' +
+                '<b>Primary Pollutant:</b> %{text}<br>' +
+                '<b>Avg Nano Size:</b> %{customdata}<extra></extra>'
+        }
+    ];
+
+    // Layout configuration
+    const layout = {
+        title: {
+            text: 'Variation in Particle Density vs. Beamline Energy',
+            font: { size: 18, color: '#2c3e50', weight: 'bold' }
+        },
+        xaxis: {
+            title: { text: 'Beam Configuration Energy (Kev)', font: { size: 13, color: '#34495e' } },
+            gridcolor: '#eaeded',
+            zerolinecolor: '#bdc3c7'
+        },
+        yaxis: {
+            title: { text: 'Particle Density', font: { size: 13, color: '#34495e' } },
+            gridcolor: '#eaeded',
+            zerolinecolor: '#bdc3c7'
+        },
+        hovermode: 'closest',
+        plot_bgcolor: '#ffffff',
+        paper_bgcolor: '#ffffff',
+        legend: {
+            title: { text: '<b>Water Bodies / Locations</b>', font: { size: 12 } },
+            x: 1.02,
+            y: 1,
+            bordercolor: '#eaeaea',
+            borderwidth: 1
+        },
+        margin: { l: 60, r: 40, t: 50, b: 60 }
+    };
+
+    // Responsive configuration to ensure it fits beautifully on mobile & desktop screens
+    const config = { responsive: true };
+
+    // Render the interactive plot
+    Plotly.newPlot('plot-container', data, layout, config);
+</script>
+
+</body>
+</html>
